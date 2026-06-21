@@ -9,6 +9,7 @@ class ImexInventoryReport(models.Model):
     _auto = False
 
     product_id = fields.Many2one(comodel_name="product.product", readonly=True)
+    cost = fields.Float(readonly=True, compute="_compute_cost")
     product_uom = fields.Many2one(comodel_name="uom.uom", readonly=True)
     product_category = fields.Many2one(
         comodel_name="product.category", readonly=True)
@@ -21,6 +22,11 @@ class ImexInventoryReport(models.Model):
     product_out_amount = fields.Float(readonly=True)
     balance = fields.Float(readonly=True)
     amount = fields.Float(readonly=True)
+
+    @api.depends("product_id")
+    def _compute_cost(self):
+        for rec in self:
+            rec.cost = rec.product_id.with_company(self.env.company).standard_price if rec.product_id else 0.0
 
     # TODO: need a field to help these cases more clearly
     # case 1: location set

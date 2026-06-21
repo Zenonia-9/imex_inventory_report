@@ -27,6 +27,7 @@
         <field name="arch" type="xml">
             <tree create="false" string="Imex Inventory Report">
                 <field name="product_id" string="Product"/>
+                <field name="cost" string="Cost" optional="show"/>
                 <field name="product_uom" string="UoM" optional="show"/>
                 <field name="product_category" string="Category" optional="show"/>
                 <field name="location" string="Location" optional="show"/>
@@ -71,6 +72,9 @@
                             </th>
                             <th t-att-rowspan="2">
                                 <span>Product Name</span>
+                            </th>
+                            <th t-att-rowspan="2">
+                                <span>Cost</span>
                             </th>
                             <th t-att-rowspan="2">
                                 <span>UoM</span>
@@ -127,6 +131,9 @@
                                 </td>
                                 <td>
                                     <t t-out="line.product_id.name"/>
+                                </td>
+                                <td style="text-align: right">
+                                    <t t-out="'{0:,.2f}'.format(line.cost)"/>
                                 </td>
                                 <td>
                                     <t t-out="line.product_uom.name"/>
